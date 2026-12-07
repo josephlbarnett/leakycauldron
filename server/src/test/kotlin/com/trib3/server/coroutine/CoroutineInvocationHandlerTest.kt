@@ -202,7 +202,6 @@ open class InvocationHandlerTestResource {
         @Suspended async: AsyncResponse,
     ) {
         delay(1)
-        async.toString()
         throw IllegalStateException("asyncoops")
     }
 }
