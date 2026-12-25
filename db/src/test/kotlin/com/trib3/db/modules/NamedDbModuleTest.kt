@@ -23,7 +23,7 @@ import javax.sql.DataSource
 class ModuleFactory : IModuleFactory {
     override fun createModule(
         context: ITestContext?,
-        testClass: Class<*>?,
+        testClass: Class<*>,
     ): Module =
         object : AbstractModule() {
             override fun configure() {
