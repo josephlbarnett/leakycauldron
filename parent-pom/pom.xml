@@ -63,7 +63,7 @@
         <version.detekt>1.23.8</version.detekt>
         <version.detekt-kotlin>2.2.10</version.detekt-kotlin>
         <version.dokka>2.3.0</version.dokka>
-        <version.dropwizard>5.0.2</version.dropwizard>
+        <version.dropwizard>5.0.3</version.dropwizard>
         <version.dropwizard.hocon>0.5.1</version.dropwizard.hocon>
         <version.dropwizard.metrics>4.2.40</version.dropwizard.metrics>
         <version.dropwizard.metrics.cloudwatch>2.0.8</version.dropwizard.metrics.cloudwatch>

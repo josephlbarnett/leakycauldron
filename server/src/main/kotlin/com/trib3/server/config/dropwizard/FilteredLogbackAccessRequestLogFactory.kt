@@ -87,20 +87,16 @@ class FilteredLogbackAccessRequestLogFactory(
         val context = logger.loggerContext
 
         val requestLog = LogbackAccessRequestLog()
-        requestLog.isQuiet = true
 
         val levelFilterFactory: LevelFilterFactory<IAccessEvent> = NullLevelFilterFactory()
         val asyncAppenderFactory: AsyncAppenderFactory<IAccessEvent> = AsyncAccessEventAppenderFactory()
         // set layout factory to include timestamp and requestId prefix
         val layoutFactory: LayoutFactory<IAccessEvent> = RequestIdLogbackAccessRequestLayoutFactory()
 
-        for (output in appenders) {
-            requestLog.addAppender(output.build(context, name, layoutFactory, levelFilterFactory, asyncAppenderFactory))
-        }
-
         // add successful ping/prometheus scrape filter
         val ignorePaths = setOf("${appConfig.appContextPath}/ping", "${appConfig.adminContextPath}/prometheus")
-        requestLog.addFilter(
+
+        val pingFilter =
             object : Filter<IAccessEvent>() {
                 override fun decide(event: IAccessEvent): FilterReply {
                     if (
@@ -112,8 +108,13 @@ class FilteredLogbackAccessRequestLogFactory(
                     }
                     return FilterReply.NEUTRAL
                 }
-            },
-        )
+            }
+        for (output in appenders) {
+            val appender = output.build(context, name, layoutFactory, levelFilterFactory, asyncAppenderFactory)
+            appender.addFilter(pingFilter)
+            requestLog.addAppender(appender)
+        }
+
         return requestLog
     }
 }
